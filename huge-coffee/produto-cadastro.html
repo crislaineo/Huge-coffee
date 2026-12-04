@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✷ Huge Coffee. — Cadastrar Produto</title>
+    <link rel="shortcut icon" href="comp/img/icon.png" type="image/x-icon">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="layout-topbar">
+
+    <!-- Barra Mobile -->
+    <header class="mobile-topbar">
+        <a href="dashboard.html">
+            <img src="comp/img/logouge.png" alt="Logo Huge Coffee" style="height: 44px;">
+        </a>
+        <button type="button" class="btn-coffee py-2 px-3" id="btn-abrir-menu" aria-label="Abrir menu">
+            <i class="bi bi-list fs-5"></i>
+        </button>
+    </header>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <div class="app-wrapper">
+        <!-- Menu Superior Reutilizável -->
+        <aside class="sidebar-coffee" id="menu-principal">
+            <div class="sidebar-top-group">
+                <div class="sidebar-brand">
+                    <a href="dashboard.html">
+                        <img src="comp/img/logouge.png" alt="Logo Huge Coffee">
+                    </a>
+                </div>
+
+                <nav aria-label="Navegação principal">
+                    <ul class="nav-coffee">
+                        <li>
+                            <a href="dashboard.html" id="nav-dashboard" class="nav-coffee-link">
+                                <i class="bi bi-grid-1x2"></i>
+                                <span>dashboard</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="usuarios.html" id="nav-usuarios" class="nav-coffee-link">
+                                <i class="bi bi-people"></i>
+                                <span>usuários</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="produtos.html" id="nav-produtos" class="nav-coffee-link active">
+                                <i class="bi bi-cup-hot"></i>
+                                <span>produtos</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer mt-4 mt-lg-0">
+                <a href="login.html" id="btn-sair" class="nav-coffee-link">
+                    <i class="bi bi-box-arrow-left"></i>
+                    <span>sair</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Conteúdo Principal -->
+        <main class="main-content">
+            <div class="form-card-coffee">
+
+                <!-- Cabeçalho -->
+                <div class="mb-4">
+                    <a href="produtos.html" class="small text-decoration-none d-inline-block mb-2" style="color: var(--caramelo);">
+                        ← voltar para produtos
+                    </a>
+                    <h1 class="titulo-secao h2 mb-1">cadastrar novo produto:</h1>
+                    <p class="text-muted small mb-0">
+                        Adicione um novo item ao cardápio. Campos marcados com <span class="campo-obrigatorio">*</span> são obrigatórios.
+                    </p>
+                </div>
+
+                <!-- Formulário -->
+                <section class="panel-card">
+                    <form id="form-cadastro-produto" action="#" method="POST" novalidate>
+
+                        <div class="row g-3">
+                            <!-- Nome do Produto -->
+                            <div class="col-12">
+                                <label for="produto-nome" class="form-label-coffee">
+                                    nome do produto <span class="campo-obrigatorio">*</span>
+                                </label>
+                                <input type="text" class="form-control input-coffee" id="produto-nome" name="nome" placeholder="ex: Cappuccino Cremoso" required>
+                                <div id="erro-produto-nome" class="msg-erro-campo">Informe o nome do produto.</div>
+                            </div>
+
+                            <!-- Categoria -->
+                            <div class="col-md-6">
+                                <label for="produto-categoria" class="form-label-coffee">
+                                    categoria <span class="campo-obrigatorio">*</span>
+                                </label>
+                                <select class="form-select input-coffee" id="produto-categoria" name="categoria" required>
+                                    <option value="">selecione a categoria...</option>
+                                    <option value="Cafés">Cafés</option>
+                                    <option value="Bebidas">Bebidas</option>
+                                    <option value="Doces">Doces</option>
+                                    <option value="Salgados">Salgados</option>
+                                </select>
+                                <div id="erro-produto-categoria" class="msg-erro-campo">Selecione uma categoria.</div>
+                            </div>
+
+                            <!-- Preço -->
+                            <div class="col-md-6">
+                                <label for="produto-preco" class="form-label-coffee">
+                                    preço (R$) <span class="campo-obrigatorio">*</span>
+                                </label>
+                                <input type="number" step="0.01" min="0.01" class="form-control input-coffee" id="produto-preco" name="preco" placeholder="ex: 14.50" required>
+                                <div id="erro-produto-preco" class="msg-erro-campo">Informe um preço válido maior que zero.</div>
+                            </div>
+
+                            <!-- Descrição -->
+                            <div class="col-12">
+                                <label for="produto-descricao" class="form-label-coffee">
+                                    descrição <span class="campo-obrigatorio">*</span>
+                                </label>
+                                <textarea class="form-control input-coffee" id="produto-descricao" name="descricao" rows="3" placeholder="Descreva brevemente os ingredientes ou notas de sabor..." required></textarea>
+                                <div id="erro-produto-descricao" class="msg-erro-campo">Informe uma breve descrição do produto.</div>
+                            </div>
+
+                            <!-- Disponibilidade -->
+                            <div class="col-12">
+                                <label for="produto-disponibilidade" class="form-label-coffee">
+                                    disponibilidade <span class="campo-obrigatorio">*</span>
+                                </label>
+                                <select class="form-select input-coffee" id="produto-disponibilidade" name="disponibilidade" required>
+                                    <option value="disponivel" selected>Disponível no cardápio</option>
+                                    <option value="indisponivel">Temporariamente indisponível</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Botões -->
+                        <div class="d-flex flex-column flex-sm-row justify-content-end gap-2 mt-4 pt-3 border-top">
+                            <a href="produtos.html" id="btn-cancelar-produto" class="btn-coffee-outline">cancelar</a>
+                            <button type="submit" id="btn-salvar-produto" class="btn-coffee">
+                                <i class="bi bi-check-lg"></i>
+                                <span>salvar produto</span>
+                            </button>
+                        </div>
+
+                    </form>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/admin.js"></script>
+    
+</body>
+</html>

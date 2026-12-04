@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✷ Huge Coffee. — Cadastrar Usuário</title>
+    <link rel="shortcut icon" href="comp/img/icon.png" type="image/x-icon">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="layout-topbar">
+
+    <!-- Barra Mobile -->
+    <header class="mobile-topbar">
+        <a href="dashboard.html">
+            <img src="comp/img/logouge.png" alt="Logo Huge Coffee" style="height: 44px;">
+        </a>
+        <button type="button" class="btn-coffee py-2 px-3" id="btn-abrir-menu" aria-label="Abrir menu">
+            <i class="bi bi-list fs-5"></i>
+        </button>
+    </header>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <div class="app-wrapper">
+        <!-- Menu Superior Reutilizável -->
+        <aside class="sidebar-coffee" id="menu-principal">
+            <div class="sidebar-top-group">
+                <div class="sidebar-brand">
+                    <a href="dashboard.html">
+                        <img src="comp/img/logouge.png" alt="Logo Huge Coffee">
+                    </a>
+                </div>
+
+                <nav aria-label="Navegação principal">
+                    <ul class="nav-coffee">
+                        <li>
+                            <a href="dashboard.html" id="nav-dashboard" class="nav-coffee-link">
+                                <i class="bi bi-grid-1x2"></i>
+                                <span>dashboard</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="usuarios.html" id="nav-usuarios" class="nav-coffee-link active">
+                                <i class="bi bi-people"></i>
+                                <span>usuários</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="produtos.html" id="nav-produtos" class="nav-coffee-link">
+                                <i class="bi bi-cup-hot"></i>
+                                <span>produtos</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer mt-4 mt-lg-0">
+                <a href="login.html" id="btn-sair" class="nav-coffee-link">
+                    <i class="bi bi-box-arrow-left"></i>
+                    <span>sair</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Conteúdo Principal -->
+        <main class="main-content">
+            <div class="form-card-coffee">
+
+                <!-- Cabeçalho -->
+                <div class="mb-4">
+                    <a href="usuarios.html" class="small text-decoration-none d-inline-block mb-2" style="color: var(--caramelo);">
+                        ← voltar para usuários
+                    </a>
+                    <h1 class="titulo-secao h2 mb-1">cadastrar novo usuário:</h1>
+                    <p class="text-muted small mb-0">
+                        Preencha os dados abaixo. Campos marcados com <span class="campo-obrigatorio">*</span> são obrigatórios.
+                    </p>
+                </div>
+
+                <!-- Formulário -->
+                <section class="panel-card">
+                    <form id="form-cadastro-usuario" action="#" method="POST" novalidate>
+
+                        <div class="row g-3">
+                            <!-- Nome Completo -->
+                            <div class="col-12">
+                                <label for="usuario-nome" class="form-label-coffee">
+                                    nome completo <span class="campo-obrigatorio">*</span>
+                                </label>
+                                <input type="text" class="form-control input-coffee" id="usuario-nome" name="nome" placeholder="ex: Ana Beatriz Silva" required>
+                                <div id="erro-nome" class="msg-erro-campo">Informe o nome completo do usuário.</div>
+                            </div>
+
+                            <!-- Nome de Usuário -->
+                            <div class="col-md-6">
+                                <label for="usuario-login" class="form-label-coffee">
+                                    nome de usuário <span class="campo-obrigatorio">*</span>
+                                </label>
+                                <input type="text" class="form-control input-coffee" id="usuario-login" name="usuario" placeholder="ex: ana.silva" required>
+                                <div id="erro-login" class="msg-erro-campo">Informe um nome de usuário.</div>
+                            </div>
+
+                            <!-- Tipo de Acesso -->
+                            <div class="col-md-6">
+                                <label for="usuario-tipo" class="form-label-coffee">
+                                    tipo de acesso <span class="campo-obrigatorio">*</span>
+                                </label>
+                                <select class="form-select input-coffee" id="usuario-tipo" name="tipo_acesso" required>
+                                    <option value="">selecione o perfil...</option>
+                                    <option value="administrador">Administrador</option>
+                                    <option value="funcionario">Funcionário</option>
+                                </select>
+                                <div id="erro-tipo" class="msg-erro-campo">Selecione o tipo de acesso.</div>
+                            </div>
+
+                            <!-- E-mail -->
+                            <div class="col-12">
+                                <label for="usuario-email" class="form-label-coffee">
+                                    e-mail <span class="campo-obrigatorio">*</span>
+                                </label>
+                                <input type="email" class="form-control input-coffee" id="usuario-email" name="email" placeholder="ex: ana@hugecoffee.com" required>
+                                <div id="erro-email" class="msg-erro-campo">Informe um endereço de e-mail válido.</div>
+                            </div>
+
+                            <!-- Senha -->
+                            <div class="col-md-6">
+                                <label for="usuario-senha" class="form-label-coffee">
+                                    senha <span class="campo-obrigatorio">*</span>
+                                </label>
+                                <div class="senha-wrapper">
+                                    <input type="password" class="form-control input-coffee" id="usuario-senha" name="senha" placeholder="mínimo 6 caracteres" required>
+                                    <button type="button" class="btn-toggle-senha" onclick="alternarSenha('usuario-senha', this)" aria-label="Mostrar senha">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                </div>
+                                <div id="erro-senha" class="msg-erro-campo">A senha deve ter pelo menos 6 caracteres.</div>
+                            </div>
+
+                            <!-- Confirmação de Senha -->
+                            <div class="col-md-6">
+                                <label for="usuario-confirmar-senha" class="form-label-coffee">
+                                    confirmar senha <span class="campo-obrigatorio">*</span>
+                                </label>
+                                <div class="senha-wrapper">
+                                    <input type="password" class="form-control input-coffee" id="usuario-confirmar-senha" name="confirmar_senha" placeholder="repita a senha" required>
+                                    <button type="button" class="btn-toggle-senha" onclick="alternarSenha('usuario-confirmar-senha', this)" aria-label="Mostrar confirmação de senha">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                </div>
+                                <div id="erro-confirmar-senha" class="msg-erro-campo">As senhas não conferem.</div>
+                            </div>
+                        </div>
+
+                        <!-- Botões -->
+                        <div class="d-flex flex-column flex-sm-row justify-content-end gap-2 mt-4 pt-3 border-top">
+                            <a href="usuarios.html" id="btn-cancelar-usuario" class="btn-coffee-outline">cancelar</a>
+                            <button type="submit" id="btn-salvar-usuario" class="btn-coffee">
+                                <i class="bi bi-check-lg"></i>
+                                <span>salvar usuário</span>
+                            </button>
+                        </div>
+
+                    </form>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/admin.js"></script>
+    
+</body>
+</html>

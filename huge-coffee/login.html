@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✷ Huge Coffee. — Entrar ou Cadastrar</title>
+    <link rel="shortcut icon" href="comp/img/icon.png" type="image/x-icon">
+
+    <!-- Bootstrap 5.3.8 + Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- CSS Administrativo da Huge Coffee -->
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="login-page">
+        <div class="login-card">
+            <div class="row g-0">
+
+                <!-- Coluna Esquerda: Identidade Visual e Fotografia da Cafeteria -->
+                <div class="col-lg-5 d-none d-lg-flex login-visual">
+                    <div>
+                        <span class="login-visual-badge">huge coffee club</span>
+                    </div>
+
+                    <div>
+                        <h2>Uma pausa tranquila em meio ao caos urbano.</h2>
+                        <p>Acesse sua conta de cliente ou entre no painel interno da cafeteria.</p>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Formulários -->
+                <div class="col-lg-7 login-form-area">
+
+                    <!-- Cabeçalho da Marca -->
+                    <div class="d-flex align-items-center justify-content-between mb-4">
+                        <a href="index.php" title="Voltar ao site institucional">
+                            <img src="comp/img/logo.png" alt="Logo Huge Coffee" class="brand-logo">
+                        </a>
+                        <span class="subtitulo-kicker">cafeteria</span>
+                    </div>
+
+                    <!-- =====================================================
+                         BLOCO 1: FORMULÁRIO DE LOGIN (Padrão)
+                         ===================================================== -->
+                    <div id="bloco-login">
+                        <div class="mb-4">
+                            <h1 class="titulo-secao h3 mb-1">acesso ao sistema:</h1>
+                            <p class="text-muted small mb-0">Entre com seu usuário ou e-mail cadastrado para continuar.</p>
+                        </div>
+
+                        <!-- Aponta para login.php para processar os dados -->
+                        <form action="login.php" method="POST">
+                            <div class="mb-3">
+                                <label for="login-usuario" class="form-label-coffee">
+                                    usuário ou e-mail <span class="campo-obrigatorio">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    class="form-control input-coffee"
+                                    id="login-usuario"
+                                    name="usuario"
+                                    placeholder="ex: admin ou cliente@email.com"
+                                    autocomplete="username"
+                                    required
+                                >
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="login-senha" class="form-label-coffee">
+                                    senha <span class="campo-obrigatorio">*</span>
+                                </label>
+                                <div class="senha-wrapper">
+                                    <input
+                                        type="password"
+                                        class="form-control input-coffee"
+                                        id="login-senha"
+                                        name="senha"
+                                        placeholder="digite sua senha"
+                                        autocomplete="current-password"
+                                        required
+                                    >
+                                    <button
+                                        type="button"
+                                        class="btn-toggle-senha"
+                                        id="btn-toggle-senha"
+                                        onclick="const inputSenha = document.getElementById('login-senha'); const icone = document.getElementById('icone-olho'); if (inputSenha.type === 'password') { inputSenha.type = 'text'; icone.classList.replace('bi-eye', 'bi-eye-slash'); } else { inputSenha.type = 'password'; icone.classList.replace('bi-eye-slash', 'bi-eye'); }"
+                                        aria-label="Mostrar ou ocultar senha"
+                                        title="Mostrar ou ocultar senha"
+                                    >
+                                        <i class="bi bi-eye" id="icone-olho"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center justify-content-between mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="lembrar-acesso" name="lembrar">
+                                    <label class="form-check-label small text-muted" for="lembrar-acesso">
+                                        Lembrar meu acesso
+                                    </label>
+                                </div>
+                                <a href="index.php" class="small text-decoration-none" style="color: var(--caramelo);">
+                                    ← Voltar ao site
+                                </a>
+                            </div>
+
+                            <div class="d-grid mb-3">
+                                <button type="submit" class="btn-coffee">
+                                    <span>entrar</span>
+                                    <i class="bi bi-arrow-right"></i>
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Botão para alternar para Cadastro de Cliente -->
+                        <div class="text-center pt-2">
+                            <p class="small text-muted mb-2">
+                                É cliente e ainda não tem cadastro?
+                                <button type="button" id="btn-ir-cadastro-cliente" onclick="document.getElementById('bloco-login').classList.add('d-none'); document.getElementById('bloco-cadastro-cliente').classList.remove('d-none');" class="btn btn-link p-0 small fw-semibold text-decoration-none" style="color: var(--cafe-expresso);">
+                                    criar conta grátis
+                                </button>
+                            </p>
+                            <small class="text-muted d-block" style="font-size: 0.76rem;">
+                                Demo: <strong>admin</strong> / <strong>123456</strong> (painel) · <strong>cliente</strong> / <strong>123456</strong> (site)
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- =====================================================
+                         BLOCO 2: CADASTRO RÁPIDO DE CLIENTE
+                         ===================================================== -->
+                    <div id="bloco-cadastro-cliente" class="d-none">
+                        <div class="mb-4">
+                            <h1 class="titulo-secao h3 mb-1">criar conta de cliente:</h1>
+                            <p class="text-muted small mb-0">Cadastre-se para acompanhar novidades e promoções da Huge Coffee.</p>
+                        </div>
+
+                        <form action="cadastrar_usuario.php" method="POST">
+                            <input type="hidden" name="tipo_acesso" value="cliente">
+
+                            <div class="mb-3">
+                                <label for="cliente-nome" class="form-label-coffee">
+                                    seu nome <span class="campo-obrigatorio">*</span>
+                                </label>
+                                <input type="text" class="form-control input-coffee" id="cliente-nome" name="nome" placeholder="ex: Júlia Mendes" required>
+                            </div>
+
+                            <div class="row g-2 mb-3">
+                                <div class="col-md-6">
+                                    <label for="cliente-usuario" class="form-label-coffee">
+                                        usuário <span class="campo-obrigatorio">*</span>
+                                    </label>
+                                    <input type="text" class="form-control input-coffee" id="cliente-usuario" name="usuario" placeholder="ex: julia.mendes" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="cliente-email" class="form-label-coffee">
+                                        e-mail <span class="campo-obrigatorio">*</span>
+                                    </label>
+                                    <input type="email" class="form-control input-coffee" id="cliente-email" name="email" placeholder="ex: julia@email.com" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="cliente-senha" class="form-label-coffee">
+                                    criar senha <span class="campo-obrigatorio">*</span>
+                                </label>
+                                <input type="password" class="form-control input-coffee" id="cliente-senha" name="senha" placeholder="mínimo 6 caracteres" required>
+                            </div>
+
+                            <div class="d-grid mb-3">
+                                <button type="submit" class="btn-coffee">
+                                    <span>concluir cadastro</span>
+                                    <i class="bi bi-check-lg"></i>
+                                </button>
+                            </div>
+                        </form>
+
+                        <div class="text-center pt-2">
+                            <p class="small text-muted mb-0">
+                                Já possui uma conta?
+                                <button type="button" id="btn-voltar-login" onclick="document.getElementById('bloco-cadastro-cliente').classList.add('d-none'); document.getElementById('bloco-login').classList.remove('d-none');" class="btn btn-link p-0 small fw-semibold text-decoration-none" style="color: var(--cafe-expresso);">
+                                    fazer login
+                                </button>
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Script para exibir o Toast Flutuante de Erro com base na URL -->
+    <script>
+        (function() {
+            const params = new URLSearchParams(window.location.search);
+            const erro = params.get('erro');
+
+            if (erro) {
+                const mensagens = {
+                    senha: 'Ops! A senha digitada está incorreta. Tente novamente.',
+                    usuario: 'Não encontramos nenhuma conta com esse usuário ou e-mail.',
+                    vazio: 'Por favor, preencha seu usuário e senha para entrar.',
+                    banco: 'Erro de conexão com o banco de dados. Tente novamente mais tarde.'
+                };
+
+                const texto = mensagens[erro] || 'Ocorreu um erro ao tentar entrar no sistema.';
+
+                const toast = document.createElement('div');
+                toast.id = 'toast-erro-flutuante';
+                toast.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: #3b1818;
+                    color: #fdf2f2;
+                    padding: 16px 24px;
+                    border-radius: 8px;
+                    border-left: 5px solid #e05252;
+                    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+                    font-family: 'Poppins', sans-serif;
+                    font-size: 14px;
+                    z-index: 9999;
+                    animation: fadeIn 0.3s ease;
+                `;
+                toast.innerHTML = `⚠️ <strong>Atenção:</strong> ${texto}`;
+                document.body.appendChild(toast);
+
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    toast.style.transition = 'opacity 0.4s ease';
+                    setTimeout(() => toast.remove(), 400);
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                }, 4000);
+            }
+        })();
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

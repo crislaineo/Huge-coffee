@@ -1,0 +1,614 @@
+/* =========================================================
+   HUGE COFFEE. - DESIGN SYSTEM ADMINISTRATIVO
+   Paleta Oficial: #890000 | #493331 | #f9faeb
+   Tipografias: DK Lemon Yellow Sun + Poppins
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@font-face {
+    font-family: 'Poppins';
+    src: url('../comp/fonts/Poppins-Regular.ttf');
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: 'Lemon Yellow Sun';
+    src: url('../comp/fonts/DK Lemon Yellow Sun.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+:root {
+    --vermelho-huge: #890000;
+    --vermelho-hover: #6b0000;
+    --marrom-cafe: #493331;
+    --marrom-hover: #362523;
+    --creme-fundo: #f9faeb;
+    --creme-suave: #f0f1df;
+    --creme-card: #ececd9;
+    --branco-puro: #ffffff;
+    --borda-suave: rgba(73, 51, 49, 0.15);
+    --texto-principal: #493331;
+    --texto-secundario: #6e5856;
+    --erro-cor: #890000;
+    --erro-bg: #fdeaea;
+    --sucesso-cor: #2e6f40;
+    --sucesso-bg: #eafaf1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--creme-fundo);
+    font-family: 'Poppins', sans-serif;
+    color: var(--texto-principal);
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* =========================================================
+   TIPOGRAFIA E ELEMENTOS DA MARCA
+   ========================================================= */
+.brand-logo {
+    height: 60px;
+    width: auto;
+    object-fit: contain;
+}
+
+.titulo-secao {
+    font-family: 'Lemon Yellow Sun', 'Poppins', sans-serif;
+    font-weight: 400;
+    color: var(--marrom-cafe);
+    letter-spacing: 0.8px;
+}
+
+.subtitulo-kicker {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--vermelho-huge);
+    font-weight: 600;
+}
+
+/* =========================================================
+   BOTÕES (VERMELHO PRINCIPAL + MARROM SECUNDÁRIO)
+   ========================================================= */
+.btn-coffee {
+    background-color: var(--vermelho-huge);
+    color: var(--creme-fundo);
+    border: 1.5px solid var(--vermelho-huge);
+    padding: 10px 24px;
+    border-radius: 40px;
+    font-weight: 500;
+    font-size: 0.92rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn-coffee:hover {
+    background-color: var(--marrom-cafe);
+    border-color: var(--marrom-cafe);
+    color: var(--creme-fundo);
+    transform: translateY(-1px);
+}
+
+.btn-coffee-outline {
+    background-color: transparent;
+    color: var(--marrom-cafe);
+    border: 1.5px solid var(--marrom-cafe);
+    padding: 10px 24px;
+    border-radius: 40px;
+    font-weight: 500;
+    font-size: 0.92rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn-coffee-outline:hover {
+    background-color: var(--marrom-cafe);
+    color: var(--creme-fundo);
+}
+
+.btn-acao {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--borda-suave);
+    background-color: var(--creme-fundo);
+    color: var(--marrom-cafe);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-acao-editar:hover {
+    background-color: var(--marrom-cafe);
+    border-color: var(--marrom-cafe);
+    color: var(--creme-fundo);
+}
+
+.btn-acao-excluir:hover {
+    background-color: var(--vermelho-huge);
+    border-color: var(--vermelho-huge);
+    color: var(--creme-fundo);
+}
+
+/* =========================================================
+   TELA DE LOGIN E CADASTRO DE CLIENTE
+   ========================================================= */
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 960px;
+    background-color: var(--branco-puro);
+    border-radius: 28px;
+    overflow: hidden;
+    border: 1px solid var(--borda-suave);
+    box-shadow: 0 20px 50px rgba(73, 51, 49, 0.1);
+}
+
+.login-visual {
+    background-image:
+        linear-gradient(180deg, rgba(73, 51, 49, 0.35) 0%, rgba(73, 51, 49, 0.9) 100%),
+        url('../comp/img/sensorial.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: var(--creme-fundo);
+    padding: 40px 36px;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 540px;
+}
+
+.login-visual-badge {
+    display: inline-block;
+    background-color: rgba(249, 250, 235, 0.16);
+    border: 1px solid rgba(249, 250, 235, 0.3);
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 0.74rem;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.login-visual h2 {
+    font-family: 'Lemon Yellow Sun', 'Poppins', sans-serif;
+    font-size: 2.35rem;
+    line-height: 1.12;
+    margin-bottom: 12px;
+}
+
+.login-visual p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin-bottom: 0;
+}
+
+.login-form-area {
+    padding: 42px 44px;
+}
+
+/* =========================================================
+   NAVEGAÇÃO SUPERIOR (TOPBAR) DO PAINEL ADMINISTRATIVO
+   ========================================================= */
+.app-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.mobile-topbar {
+    display: none;
+    background-color: var(--branco-puro);
+    border-bottom: 1px solid var(--borda-suave);
+    padding: 12px 20px;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(73, 51, 49, 0.45);
+    z-index: 1035;
+}
+
+.sidebar-backdrop.ativo {
+    display: block;
+}
+
+.sidebar-coffee {
+    background-color: var(--branco-puro);
+    border-bottom: 1px solid var(--borda-suave);
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.sidebar-top-group {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.sidebar-brand img {
+    height: 54px;
+    width: auto;
+    object-fit: contain;
+}
+
+.nav-coffee {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-coffee-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 20px;
+    border-radius: 40px;
+    color: var(--marrom-cafe);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: all 0.25s ease;
+}
+
+.nav-coffee-link:hover {
+    background-color: var(--creme-suave);
+    color: var(--vermelho-huge);
+}
+
+.nav-coffee-link.active {
+    background-color: var(--vermelho-huge);
+    color: var(--creme-fundo);
+}
+
+.main-content {
+    flex: 1;
+    width: 100%;
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 36px 24px 64px;
+}
+
+/* =========================================================
+   CARDS E INDICADORES DO DASHBOARD (VERMELHO, MARROM E CREME)
+   ========================================================= */
+.panel-card {
+    background-color: var(--branco-puro);
+    border: 1px solid var(--borda-suave);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 8px 24px rgba(73, 51, 49, 0.04);
+}
+
+.form-card-coffee {
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.stat-card {
+    border-radius: 24px;
+    padding: 26px 24px;
+    height: 100%;
+    min-height: 175px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+
+/* Box 1: Vermelho Huge (#890000) */
+.stat-card-torrado {
+    background-color: var(--vermelho-huge);
+    color: var(--creme-fundo);
+}
+
+/* Box 2: Marrom Café (#493331) */
+.stat-card-caramelo {
+    background-color: var(--marrom-cafe);
+    color: var(--creme-fundo);
+}
+
+/* Box 3: Creme Suave (#ececd9) com texto Marrom e detalhe Vermelho */
+.stat-card-latte {
+    background-color: var(--creme-card);
+    color: var(--marrom-cafe);
+    border: 1px solid var(--borda-suave);
+}
+
+.stat-card-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    opacity: 0.9;
+}
+
+.stat-card-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: rgba(249, 250, 235, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+}
+
+.stat-card-latte .stat-card-icon {
+    background-color: var(--vermelho-huge);
+    color: var(--creme-fundo);
+}
+
+.stat-card-valor {
+    font-family: 'Lemon Yellow Sun', 'Poppins', sans-serif;
+    font-size: 2.85rem;
+    line-height: 1.05;
+    margin-bottom: 4px;
+}
+
+/* =========================================================
+   FORMULÁRIOS E VALIDAÇÃO
+   ========================================================= */
+.form-label-coffee {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--marrom-cafe);
+    margin-bottom: 6px;
+}
+
+.campo-obrigatorio {
+    color: var(--vermelho-huge);
+    font-weight: 700;
+}
+
+.input-coffee {
+    background-color: var(--creme-fundo);
+    border: 1.5px solid var(--borda-suave);
+    border-radius: 14px;
+    padding: 11px 16px;
+    font-size: 0.92rem;
+    color: var(--marrom-cafe);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-coffee:focus {
+    background-color: var(--branco-puro);
+    border-color: var(--vermelho-huge);
+    box-shadow: 0 0 0 3px rgba(137, 0, 0, 0.12);
+    color: var(--marrom-cafe);
+}
+
+.input-coffee.is-invalid {
+    border-color: var(--erro-cor);
+    background-color: var(--erro-bg);
+}
+
+.senha-wrapper {
+    position: relative;
+}
+
+.senha-wrapper .input-coffee {
+    padding-right: 46px;
+}
+
+.btn-toggle-senha {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--texto-secundario);
+    cursor: pointer;
+    padding: 4px 6px;
+}
+
+.btn-toggle-senha:hover {
+    color: var(--vermelho-huge);
+}
+
+.msg-erro-campo {
+    display: none;
+    font-size: 0.78rem;
+    color: var(--erro-cor);
+    margin-top: 5px;
+    font-weight: 500;
+}
+
+.msg-erro-campo.ativo {
+    display: block;
+}
+
+/* =========================================================
+   TABELAS, BADGES E ALERTAS
+   ========================================================= */
+.table-coffee {
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.table-coffee thead th {
+    background-color: var(--creme-fundo);
+    color: var(--marrom-cafe);
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 1.3px;
+    font-weight: 600;
+    border-bottom: 1.5px solid var(--borda-suave);
+    padding: 14px 16px;
+}
+
+.table-coffee tbody td {
+    padding: 15px 16px;
+    border-bottom: 1px solid var(--borda-suave);
+    font-size: 0.92rem;
+    color: var(--marrom-cafe);
+}
+
+.badge-admin {
+    background-color: var(--vermelho-huge);
+    color: var(--creme-fundo);
+    padding: 5px 14px;
+    border-radius: 30px;
+    font-size: 0.76rem;
+    font-weight: 500;
+}
+
+.badge-funcionario {
+    background-color: var(--creme-card);
+    color: var(--marrom-cafe);
+    border: 1px solid var(--borda-suave);
+    padding: 5px 14px;
+    border-radius: 30px;
+    font-size: 0.76rem;
+    font-weight: 500;
+}
+
+.badge-categoria {
+    background-color: var(--creme-fundo);
+    color: var(--vermelho-huge);
+    border: 1px solid rgba(137, 0, 0, 0.25);
+    padding: 4px 13px;
+    border-radius: 30px;
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+.badge-disponivel {
+    background-color: var(--sucesso-bg);
+    color: var(--sucesso-cor);
+    padding: 5px 14px;
+    border-radius: 30px;
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+.badge-indisponivel {
+    background-color: var(--erro-bg);
+    color: var(--erro-cor);
+    padding: 5px 14px;
+    border-radius: 30px;
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+.alerta-coffee-erro {
+    background-color: var(--erro-bg);
+    border: 1px solid rgba(137, 0, 0, 0.25);
+    color: var(--erro-cor);
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-size: 0.86rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.alerta-coffee-sucesso {
+    background-color: var(--sucesso-bg);
+    border: 1px solid rgba(46, 111, 64, 0.25);
+    color: var(--sucesso-cor);
+    padding: 12px 18px;
+    border-radius: 14px;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+/* =========================================================
+   RESPONSIVIDADE (MOBILE E TABLET)
+   ========================================================= */
+@media (max-width: 991px) {
+    .mobile-topbar {
+        display: flex;
+    }
+
+    .sidebar-coffee {
+        position: fixed;
+        top: 0;
+        left: -280px;
+        width: 260px;
+        height: 100vh;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 28px 20px;
+        border-bottom: none;
+        border-right: 1px solid var(--borda-suave);
+        transition: left 0.3s ease;
+        z-index: 1040;
+    }
+
+    .sidebar-coffee.aberta {
+        left: 0;
+    }
+
+    .sidebar-top-group {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        gap: 24px;
+    }
+
+    .nav-coffee {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .nav-coffee-link {
+        width: 100%;
+    }
+
+    .login-form-area {
+        padding: 32px 24px;
+    }
+}

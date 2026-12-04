@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✷ Huge Coffee. — Gerenciar Usuários</title>
+    <link rel="shortcut icon" href="comp/img/icon.png" type="image/x-icon">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="layout-topbar">
+
+    <!-- Barra Mobile -->
+    <header class="mobile-topbar">
+        <a href="dashboard.html">
+            <img src="comp/img/logouge.png" alt="Logo Huge Coffee" style="height: 44px;">
+        </a>
+        <button type="button" class="btn-coffee py-2 px-3" id="btn-abrir-menu" aria-label="Abrir menu">
+            <i class="bi bi-list fs-5"></i>
+        </button>
+    </header>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <div class="app-wrapper">
+        <!-- Menu Superior Reutilizável -->
+        <aside class="sidebar-coffee" id="menu-principal">
+            <div class="sidebar-top-group">
+                <div class="sidebar-brand">
+                    <a href="dashboard.html">
+                        <img src="comp/img/logouge.png" alt="Logo Huge Coffee">
+                    </a>
+                </div>
+
+                <nav aria-label="Navegação principal">
+                    <ul class="nav-coffee">
+                        <li>
+                            <a href="dashboard.html" id="nav-dashboard" class="nav-coffee-link">
+                                <i class="bi bi-grid-1x2"></i>
+                                <span>dashboard</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="usuarios.html" id="nav-usuarios" class="nav-coffee-link active">
+                                <i class="bi bi-people"></i>
+                                <span>usuários</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="produtos.html" id="nav-produtos" class="nav-coffee-link">
+                                <i class="bi bi-cup-hot"></i>
+                                <span>produtos</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer mt-4 mt-lg-0">
+                <a href="login.html" id="btn-sair" class="nav-coffee-link">
+                    <i class="bi bi-box-arrow-left"></i>
+                    <span>sair</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Conteúdo Principal -->
+        <main class="main-content">
+
+            <!-- Cabeçalho da Página -->
+            <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+                <div>
+                    <span class="subtitulo-kicker">equipe e acessos</span>
+                    <h1 class="titulo-secao h2 mb-1">gerenciar usuários:</h1>
+                    <p class="text-muted mb-0">Consulte, cadastre ou atualize os colaboradores com acesso ao painel.</p>
+                </div>
+
+                <a href="usuario-cadastro.html" id="btn-novo-usuario" class="btn-coffee">
+                    <i class="bi bi-person-plus"></i>
+                    <span>novo usuário</span>
+                </a>
+            </div>
+
+            <!-- Alerta de Confirmação (Sucesso após cadastro/edição/exclusão) -->
+            <div id="alerta-sucesso" class="alerta-coffee-sucesso d-none mb-4" role="alert">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-check-circle-fill fs-5"></i>
+                    <span id="texto-alerta-sucesso">Operação realizada com sucesso!</span>
+                </div>
+                <button type="button" class="btn-close btn-sm" aria-label="Fechar" onclick="document.getElementById('alerta-sucesso').classList.add('d-none')"></button>
+            </div>
+
+            <!-- Card da Tabela -->
+            <section class="panel-card">
+
+                <!-- Barra de Pesquisa -->
+                <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-4">
+                    <div class="search-wrapper">
+                        <i class="bi bi-search"></i>
+                        <input
+                            type="text"
+                            id="busca-usuario"
+                            class="form-control input-coffee"
+                            placeholder="pesquisar por nome, e-mail ou acesso..."
+                            aria-label="Pesquisar usuários"
+                        >
+                    </div>
+                    <span class="small text-muted" id="contador-usuarios">4 usuários cadastrados</span>
+                </div>
+
+                <!-- Tabela Responsiva -->
+                <div class="table-responsive" id="container-tabela-usuarios">
+                    <table class="table table-coffee" id="tabela-usuarios">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Usuário</th>
+                                <th>E-mail</th>
+                                <th>Tipo de Acesso</th>
+                                <th class="text-end">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corpo-tabela-usuarios">
+    <tr data-id="1">
+        <td class="fw-medium nome-celula">Cris</td>
+        <td class="text-muted">cris.admin</td>
+        <td>cris@hugecoffee.com</td>
+        <td><span class="badge-admin">Administrador</span></td>
+        <td class="text-end">
+            <div class="d-inline-flex gap-2">
+                <a href="usuario-editar.html" class="btn-acao btn-acao-editar" title="Editar usuário" aria-label="Editar Cris">
+                    <i class="bi bi-pencil"></i>
+                </a>
+                <button type="button" class="btn-acao btn-acao-excluir" title="Excluir usuário" aria-label="Excluir Cris" onclick="abrirModalExclusao(this, 'Cris')">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </div>
+        </td>
+    </tr>
+    <tr data-id="2">
+        <td class="fw-medium nome-celula">Izy</td>
+        <td class="text-muted">izy.admin</td>
+        <td>izy@hugecoffee.com</td>
+        <td><span class="badge-admin">Administrador</span></td>
+        <td class="text-end">
+            <div class="d-inline-flex gap-2">
+                <a href="usuario-editar.html" class="btn-acao btn-acao-editar" title="Editar usuário" aria-label="Editar Izy">
+                    <i class="bi bi-pencil"></i>
+                </a>
+                <button type="button" class="btn-acao btn-acao-excluir" title="Excluir usuário" aria-label="Excluir Izy" onclick="abrirModalExclusao(this, 'Izy')">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </div>
+        </td>
+    </tr>
+    <tr data-id="3">
+        <td class="fw-medium nome-celula">Bea</td>
+        <td class="text-muted">bea.barista</td>
+        <td>bea@hugecoffee.com</td>
+        <td><span class="badge-funcionario">Funcionário</span></td>
+        <td class="text-end">
+            <div class="d-inline-flex gap-2">
+                <a href="usuario-editar.html" class="btn-acao btn-acao-editar" title="Editar usuário" aria-label="Editar Bea">
+                    <i class="bi bi-pencil"></i>
+                </a>
+                <button type="button" class="btn-acao btn-acao-excluir" title="Excluir usuário" aria-label="Excluir Bea" onclick="abrirModalExclusao(this, 'Bea')">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </div>
+        </td>
+    </tr>
+    <tr data-id="4">
+        <td class="fw-medium nome-celula">Larissa</td>
+        <td class="text-muted">larissa.cafe</td>
+        <td>larissa@hugecoffee.com</td>
+        <td><span class="badge-funcionario">Funcionário</span></td>
+        <td class="text-end">
+            <div class="d-inline-flex gap-2">
+                <a href="usuario-editar.html" class="btn-acao btn-acao-editar" title="Editar usuário" aria-label="Editar Larissa">
+                    <i class="bi bi-pencil"></i>
+                </a>
+                <button type="button" class="btn-acao btn-acao-excluir" title="Excluir usuário" aria-label="Excluir Larissa" onclick="abrirModalExclusao(this, 'Larissa')">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </div>
+        </td>
+    </tr>
+    <tr data-id="5">
+        <td class="fw-medium nome-celula">Leila</td>
+        <td class="text-muted">leila.atendimento</td>
+        <td>leila@hugecoffee.com</td>
+        <td><span class="badge-funcionario">Funcionário</span></td>
+        <td class="text-end">
+            <div class="d-inline-flex gap-2">
+                <a href="usuario-editar.html" class="btn-acao btn-acao-editar" title="Editar usuário" aria-label="Editar Leila">
+                    <i class="bi bi-pencil"></i>
+                </a>
+                <button type="button" class="btn-acao btn-acao-excluir" title="Excluir usuário" aria-label="Excluir Leila" onclick="abrirModalExclusao(this, 'Leila')">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </div>
+        </td>
+    </tr>
+    <tr data-id="6">
+        <td class="fw-medium nome-celula">Valesca</td>
+        <td class="text-muted">valesca.caixa</td>
+        <td>valesca@hugecoffee.com</td>
+        <td><span class="badge-funcionario">Funcionário</span></td>
+        <td class="text-end">
+            <div class="d-inline-flex gap-2">
+                <a href="usuario-editar.html" class="btn-acao btn-acao-editar" title="Editar usuário" aria-label="Editar Valesca">
+                    <i class="bi bi-pencil"></i>
+                </a>
+                <button type="button" class="btn-acao btn-acao-excluir" title="Excluir usuário" aria-label="Excluir Valesca" onclick="abrirModalExclusao(this, 'Valesca')">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </div>
+        </td>
+    </tr>
+</tbody>
+                    </table>
+                </div>
+
+                <!-- Estado Visual para Lista Vazia -->
+                <div id="estado-vazio-usuarios" class="empty-state-coffee d-none">
+                    <div class="empty-state-icon">
+                        <i class="bi bi-people"></i>
+                    </div>
+                    <h2 class="titulo-secao h5 mb-2">nenhum usuário encontrado:</h2>
+                    <p class="small mb-4">Não encontramos registros com esse filtro ou ainda não há usuários cadastrados.</p>
+                    <a href="usuario-cadastro.html" class="btn-coffee">
+                        <i class="bi bi-person-plus"></i>
+                        <span>cadastrar primeiro usuário</span>
+                    </a>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Reutilizável de Confirmação de Exclusão -->
+    <div class="modal fade modal-coffee" id="modal-excluir-usuario" tabindex="-1" aria-labelledby="tituloModalExcluir" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title titulo-secao" id="tituloModalExcluir">confirmar exclusão:</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-0 text-muted">
+                        Tem certeza que deseja excluir o usuário <strong class="text-dark" id="nome-usuario-excluir"></strong>? Esta ação não poderá ser desfeita.
+                    </p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-coffee-outline" data-bs-dismiss="modal">cancelar</button>
+                    <button type="button" class="btn-excluir-confirmar" id="btn-confirmar-exclusao">
+                        <i class="bi bi-trash me-1"></i> excluir usuário
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/admin.js"></script>
+    
+</body>
+</html>

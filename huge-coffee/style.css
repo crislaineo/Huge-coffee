@@ -1,0 +1,1126 @@
+/* =========================================================
+   HUGE COFFEE. - ESTILOS DO SITE PÚBLICO
+   Paleta Oficial: #890000 | #493331 | #f9faeb
+   Tipografias: Lemon Yellow Sun + Poppins
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@font-face {
+    font-family: 'Poppins';
+    src: url('../comp/fonts/Poppins-Regular.ttf');
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: 'Lemon Yellow Sun';
+    src: url('../comp/fonts/DK Lemon Yellow Sun.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+:root {
+    --vermelho-huge: #890000;
+    --vermelho-hover: #6b0000;
+    --marrom-cafe: #493331;
+    --marrom-hover: #362523;
+    --creme-fundo: #f9faeb;
+    --creme-suave: #f0f1df;
+    --creme-card-tint: #ececd9;
+    --branco-puro: #ffffff;
+    --borda-suave: rgba(73, 51, 49, 0.14);
+    --texto-principal: #493331;
+    --texto-secundario: #6e5856;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--creme-fundo);
+    font-family: 'Poppins', sans-serif;
+    color: var(--texto-principal);
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* Classe utilitária para a fonte Lemon Yellow Sun */
+.font-display {
+    font-family: 'Lemon Yellow Sun', 'Poppins', sans-serif;
+    letter-spacing: 1px;
+}
+
+.destaque-vermelho {
+    color: var(--vermelho-huge);
+}
+
+/* =========================================================
+   BARRA SUPERIOR + HEADER ESTILO CÁPSULA
+   ========================================================= */
+.top-announcement {
+    background-color: var(--vermelho-huge);
+    color: var(--creme-fundo);
+    text-align: center;
+    font-size: 0.74rem;
+    letter-spacing: 2px;
+    padding: 8px 16px;
+    font-weight: 500;
+}
+
+.site-header {
+    background-color: rgba(249, 250, 235, 0.94);
+    backdrop-filter: blur(8px);
+    padding: 14px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    border-bottom: 1px solid var(--borda-suave);
+}
+
+.header-logo {
+    height: 60px;
+    width: auto;
+    object-fit: contain;
+}
+
+.nav-pill-container {
+    background-color: var(--branco-puro);
+    border: 1px solid var(--borda-suave);
+    border-radius: 50px;
+    padding: 6px 8px;
+    gap: 4px;
+    box-shadow: 0 4px 16px rgba(73, 51, 49, 0.05);
+}
+
+.nav-pill-link {
+    color: var(--marrom-cafe);
+    text-decoration: none;
+    font-size: 0.88rem;
+    padding: 7px 18px;
+    border-radius: 40px;
+    transition: all 0.25s ease;
+}
+
+.nav-pill-link:hover {
+    color: var(--vermelho-huge);
+}
+
+.nav-pill-link.active {
+    background-color: var(--vermelho-huge);
+    color: var(--creme-fundo);
+    font-weight: 500;
+}
+
+.header-search {
+    background-color: var(--branco-puro);
+    border: 1px solid var(--borda-suave);
+    border-radius: 40px;
+    padding: 7px 16px;
+    align-items: center;
+    gap: 8px;
+}
+
+.header-search i {
+    color: var(--texto-secundario);
+    font-size: 0.85rem;
+}
+
+.header-search input {
+    border: none;
+    background: transparent;
+    font-size: 0.84rem;
+    color: var(--marrom-cafe);
+    width: 155px;
+}
+
+.header-search input:focus {
+    outline: none;
+}
+
+.btn-header-acesso {
+    background-color: var(--marrom-cafe);
+    color: var(--creme-fundo);
+    border-radius: 40px;
+    padding: 8px 20px;
+    font-size: 0.86rem;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.25s ease;
+}
+
+.btn-header-acesso:hover {
+    background-color: var(--vermelho-huge);
+    color: var(--creme-fundo);
+}
+
+.cliente-logado-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--branco-puro);
+    border: 1px solid var(--borda-suave);
+    padding: 7px 16px;
+    border-radius: 40px;
+    font-size: 0.85rem;
+    color: var(--marrom-cafe);
+    font-weight: 500;
+}
+
+.cliente-logado-pill a {
+    color: var(--vermelho-huge);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* =========================================================
+   BENTO HERO SECTION
+   ========================================================= */
+.bento-main-card {
+    background-color: var(--creme-suave);
+    border-radius: 28px;
+    padding: 40px 38px;
+    height: 100%;
+    border: 1px solid var(--borda-suave);
+}
+
+.bento-eyebrow {
+    display: inline-block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--vermelho-huge);
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.bento-title {
+    font-family: 'Lemon Yellow Sun', 'Poppins', sans-serif;
+    font-size: 3.1rem;
+    line-height: 1.05;
+    color: var(--marrom-cafe);
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.bento-title .destaque-vermelho {
+    color: var(--vermelho-huge);
+}
+
+.bento-subtitle {
+    font-size: 0.94rem;
+    color: var(--texto-secundario);
+    line-height: 1.65;
+    margin-bottom: 0;
+}
+
+.btn-bento-primary {
+    background-color: var(--vermelho-huge);
+    color: var(--creme-fundo);
+    padding: 7px 8px 7px 22px;
+    border-radius: 40px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s ease;
+}
+
+.btn-bento-primary:hover {
+    background-color: var(--marrom-cafe);
+    color: var(--creme-fundo);
+    transform: translateY(-2px);
+}
+
+.btn-circle-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--marrom-cafe);
+    color: var(--creme-fundo);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-bento-primary:hover .btn-circle-icon {
+    background-color: var(--vermelho-huge);
+}
+
+.link-bento-secundario {
+    color: var(--marrom-cafe);
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.link-bento-secundario:hover {
+    color: var(--vermelho-huge);
+}
+
+.bento-metrics {
+    display: flex;
+    gap: 28px;
+    border-top: 1px solid var(--borda-suave);
+}
+
+.bento-metrics strong {
+    display: block;
+    font-family: 'Lemon Yellow Sun', 'Poppins', sans-serif;
+    font-size: 1.7rem;
+    color: var(--vermelho-huge);
+    line-height: 1.1;
+}
+
+.bento-metrics span {
+    font-size: 0.68rem;
+    letter-spacing: 1.2px;
+    color: var(--texto-secundario);
+}
+
+/* Slot Mockup Principal */
+.mockup-showcase-box {
+    position: relative;
+    padding-top: 8px;
+}
+
+.floating-rating-badge {
+    display: inline-block;
+    background-color: var(--branco-puro);
+    border: 1px solid var(--borda-suave);
+    border-radius: 30px;
+    padding: 5px 14px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    color: var(--marrom-cafe);
+    margin-bottom: 12px;
+    box-shadow: 0 6px 16px rgba(73, 51, 49, 0.08);
+}
+
+.mockup-hero-img {
+    width: 100%;
+    max-width: 250px;
+    height: 290px;
+    object-fit: cover;
+    border-radius: 22px;
+    box-shadow: 0 20px 36px rgba(73, 51, 49, 0.22);
+    transition: transform 0.4s ease;
+}
+
+.mockup-hero-img:hover {
+    transform: scale(1.03) rotate(-1deg);
+}
+
+.mockup-caption-chip {
+    margin-top: 10px;
+    font-size: 0.78rem;
+    color: var(--marrom-cafe);
+    font-weight: 600;
+}
+
+/* Card Destaque Superior Direito */
+.bento-featured-card {
+    background-color: var(--branco-puro);
+    border-radius: 28px;
+    padding: 22px 24px;
+    border: 1px solid var(--borda-suave);
+    box-shadow: 0 10px 28px rgba(73, 51, 49, 0.05);
+}
+
+.featured-tag {
+    background-color: var(--creme-fundo);
+    color: var(--vermelho-huge);
+    border: 1px solid var(--borda-suave);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.featured-heart {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--borda-suave);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+    color: var(--vermelho-huge);
+}
+
+.featured-product-img {
+    width: 100%;
+    max-width: 230px;
+    height: 150px;
+    object-fit: contain;
+    transition: transform 0.35s ease;
+}
+
+.bento-featured-card:hover .featured-product-img {
+    transform: scale(1.05);
+}
+
+.featured-price {
+    font-family: 'Lemon Yellow Sun', 'Poppins', sans-serif;
+    font-size: 1.65rem;
+    color: var(--vermelho-huge);
+    line-height: 1;
+}
+
+.btn-plus-circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: var(--marrom-cafe);
+    color: var(--creme-fundo);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: all 0.25s ease;
+}
+
+.btn-plus-circle:hover {
+    background-color: var(--vermelho-huge);
+    color: var(--creme-fundo);
+}
+
+/* 2 Mini Cards Inferiores */
+.bento-mini-card {
+    border-radius: 26px;
+    padding: 22px 20px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: var(--creme-fundo);
+}
+
+.mini-card-dark {
+    background-color: var(--marrom-cafe);
+}
+
+.mini-card-red {
+    background-color: var(--vermelho-huge);
+}
+
+.mini-card-kicker {
+    font-size: 0.65rem;
+    letter-spacing: 1.8px;
+    opacity: 0.85;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.mini-card-big {
+    font-family: 'Lemon Yellow Sun', 'Poppins', sans-serif;
+    font-size: 2.5rem;
+    line-height: 1;
+    margin-bottom: 6px;
+}
+
+.mini-card-desc {
+    font-size: 0.78rem;
+    opacity: 0.9;
+    line-height: 1.4;
+    margin-bottom: 14px;
+}
+
+.mini-circle-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: var(--vermelho-huge);
+    color: var(--creme-fundo);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: transform 0.25s ease;
+}
+
+.mini-circle-btn:hover {
+    transform: translateX(3px);
+    color: var(--creme-fundo);
+}
+
+.mini-avatars {
+    display: flex;
+}
+
+.mini-avatars span {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: var(--creme-fundo);
+    color: var(--vermelho-huge);
+    font-size: 0.65rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: -6px;
+    border: 1.5px solid var(--vermelho-huge);
+}
+
+.mini-stars {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    opacity: 0.95;
+}
+
+/* =========================================================
+   FAIXA TIPOGRÁFICA (MARQUEE EDITORIAL)
+   ========================================================= */
+.editorial-marquee {
+    border-top: 1px solid var(--borda-suave);
+    border-bottom: 1px solid var(--borda-suave);
+    padding: 18px 0;
+    margin: 12px 0 48px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.marquee-track {
+    display: inline-flex;
+    align-items: center;
+    gap: 28px;
+    font-family: 'Lemon Yellow Sun', 'Poppins', sans-serif;
+    font-size: 2.8rem;
+    color: var(--marrom-cafe);
+    padding-left: 24px;
+}
+
+.marquee-track .destaque-vermelho {
+    color: var(--vermelho-huge);
+}
+
+.marquee-dot {
+    color: var(--vermelho-huge);
+    font-size: 1.5rem;
+}
+
+/* =========================================================
+   ENCONTRE SEU RITUAL (4 CARDS DE CATEGORIA)
+   ========================================================= */
+.rituals-section {
+    padding: 24px 16px 56px;
+}
+
+.section-display-title {
+    font-family: 'Lemon Yellow Sun', 'Poppins', sans-serif;
+    font-size: 2.7rem;
+    color: var(--marrom-cafe);
+    letter-spacing: 0.8px;
+    line-height: 1.1;
+}
+
+.rituals-right-note {
+    max-width: 340px;
+}
+
+.link-todas-categorias {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--vermelho-huge);
+    text-decoration: none;
+}
+
+.link-todas-categorias:hover {
+    text-decoration: underline;
+}
+
+.ritual-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 24px;
+    padding: 20px;
+    height: 100%;
+    text-decoration: none;
+    color: var(--marrom-cafe);
+    border: 1px solid var(--borda-suave);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ritual-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 28px rgba(73, 51, 49, 0.12);
+    color: var(--vermelho-huge);
+}
+
+.ritual-tone-1 { background-color: var(--creme-suave); }
+.ritual-tone-2 { background-color: var(--creme-card-tint); }
+.ritual-tone-3 { background-color: var(--creme-suave); }
+.ritual-tone-4 { background-color: var(--creme-card-tint); }
+
+.ritual-number {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: var(--vermelho-huge);
+    margin-bottom: 14px;
+}
+
+.ritual-img-wrap {
+    border-radius: 16px;
+    overflow: hidden;
+    height: 175px;
+    margin-bottom: 14px;
+}
+
+.ritual-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+}
+
+.ritual-card:hover .ritual-img-wrap img {
+    transform: scale(1.06);
+}
+
+.ritual-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.95rem;
+}
+
+/* =========================================================
+   NOSSO CARDÁPIO (VITRINE CONECTADA AO BANCO)
+   ========================================================= */
+.cardapio-section {
+    padding: 40px 16px 72px;
+}
+
+.filtros-cardapio {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.btn-filtro-cardapio {
+    background-color: var(--branco-puro);
+    color: var(--marrom-cafe);
+    border: 1px solid var(--borda-suave);
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 0.86rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn-filtro-cardapio:hover {
+    border-color: var(--vermelho-huge);
+    color: var(--vermelho-huge);
+}
+
+.btn-filtro-cardapio.ativo {
+    background-color: var(--vermelho-huge);
+    border-color: var(--vermelho-huge);
+    color: var(--creme-fundo);
+}
+
+.produto-vitrine-card {
+    background-color: var(--branco-puro);
+    border: 1px solid var(--borda-suave);
+    border-radius: 22px;
+    padding: 24px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.produto-vitrine-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 32px rgba(73, 51, 49, 0.08);
+}
+
+.produto-vitrine-categoria {
+    background-color: var(--creme-fundo);
+    color: var(--vermelho-huge);
+    border: 1px solid var(--borda-suave);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.produto-vitrine-status {
+    font-size: 0.76rem;
+    color: var(--marrom-cafe);
+    font-weight: 500;
+}
+
+.produto-vitrine-card h5 {
+    font-weight: 600;
+    color: var(--marrom-cafe);
+    font-size: 1.08rem;
+    margin-bottom: 8px;
+}
+
+.produto-vitrine-card p {
+    font-size: 0.88rem;
+    color: var(--texto-secundario);
+    line-height: 1.55;
+    margin-bottom: 18px;
+}
+
+.produto-vitrine-preco {
+    font-family: 'Lemon Yellow Sun', 'Poppins', sans-serif;
+    font-size: 1.55rem;
+    color: var(--vermelho-huge);
+    border-top: 1px solid var(--borda-suave);
+    padding-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* =========================================================
+   SOBRE NÓS & NOSSO ESPAÇO
+   ========================================================= */
+.sobre-bento-card {
+    background-color: var(--branco-puro);
+    border: 1px solid var(--borda-suave);
+    border-radius: 28px;
+    padding: 48px 44px;
+}
+
+.sobre-fachada-img {
+    width: 100%;
+    max-width: 340px;
+    border-radius: 22px;
+    box-shadow: 0 16px 34px rgba(73, 51, 49, 0.14);
+}
+
+.espaco-section {
+    background-color: var(--marrom-cafe);
+    color: var(--creme-fundo);
+    padding: 88px 16px;
+    margin-top: 32px;
+}
+
+.espaco-kicker {
+    display: block;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--creme-fundo);
+    opacity: 0.8;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.espaco-badge {
+    background-color: rgba(249, 250, 235, 0.1);
+    border: 1px solid rgba(249, 250, 235, 0.2);
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: 0.84rem;
+    color: var(--creme-fundo);
+    width: fit-content;
+}
+
+.mockup-frame {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid rgba(249, 250, 235, 0.16);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.24);
+}
+
+.mockup-frame-grande {
+    height: 100%;
+    min-height: 440px;
+}
+
+.mockup-frame-medio {
+    height: 240px;
+}
+
+.mockup-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.mockup-frame:hover img {
+    transform: scale(1.05);
+}
+
+.mockup-legenda {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(73, 51, 49, 0.05) 35%, rgba(73, 51, 49, 0.92) 100%);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.mockup-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    color: var(--creme-fundo);
+    opacity: 0.85;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.mockup-legenda h5 {
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--creme-fundo);
+}
+
+.mockup-legenda p {
+    font-size: 0.86rem;
+    margin-bottom: 0;
+    opacity: 0.9;
+}
+
+.mockup-card-editorial {
+    background-color: var(--vermelho-huge);
+    border-radius: 24px;
+    padding: 28px;
+    border: 1px solid rgba(249, 250, 235, 0.16);
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.mockup-ilustracao {
+    width: 92px;
+    background-color: var(--creme-fundo);
+    padding: 12px;
+    border-radius: 18px;
+    flex-shrink: 0;
+}
+
+.btn-mockup-cliente {
+    display: inline-block;
+    background-color: var(--creme-fundo);
+    color: var(--vermelho-huge);
+    padding: 9px 22px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-mockup-cliente:hover {
+    background-color: var(--marrom-cafe);
+    color: var(--creme-fundo);
+}
+
+/* =========================================================
+   RODAPÉ
+   ========================================================= */
+footer {
+    padding: 64px 32px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    background-color: var(--creme-fundo);
+    border-top: 1px solid var(--borda-suave);
+    flex-wrap: wrap;
+    gap: 32px;
+}
+
+footer img {
+    width: 115px;
+}
+
+footer h4 {
+    font-size: 1rem;
+    color: var(--marrom-cafe);
+    margin-bottom: 12px;
+}
+
+footer p {
+    font-size: 0.9rem;
+    color: var(--texto-secundario);
+    margin-bottom: 6px;
+}
+
+.info a,
+.links a {
+    color: var(--marrom-cafe);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.info a:hover,
+.links a:hover {
+    text-decoration: underline;
+    color: var(--vermelho-huge);
+}
+
+/* =========================================================
+   ESTILOS DO CHATBOT (BARISTA VIRTUAL) - PADRÃO HUGE COFFEE
+   ========================================================= */
+.chatbot-wrapper {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 1080;
+    font-family: 'Poppins', sans-serif;
+}
+
+.chatbot-fab {
+    background-color: var(--vermelho-huge);
+    color: var(--creme-fundo);
+    border: 1px solid var(--borda-suave);
+    border-radius: 50rem;
+    padding: 12px 22px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    box-shadow: 0 10px 25px rgba(137, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.chatbot-fab:hover {
+    background-color: var(--vermelho-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(137, 0, 0, 0.35);
+}
+
+.chatbot-janela {
+    position: absolute;
+    bottom: 68px;
+    right: 0;
+    width: 360px;
+    max-width: calc(100vw - 32px);
+    background: var(--branco-puro);
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(73, 51, 49, 0.18);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--borda-suave);
+    animation: fadeInChat 0.2s ease-out;
+}
+
+@keyframes fadeInChat {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.chatbot-header {
+    background-color: var(--marrom-cafe);
+    color: var(--creme-fundo);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.chatbot-avatar {
+    width: 38px;
+    height: 38px;
+    background: rgba(249, 250, 235, 0.12);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: var(--creme-fundo);
+}
+
+.chatbot-titulo {
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
+}
+
+.chatbot-nivel-badge {
+    font-size: 0.7rem;
+    opacity: 0.75;
+    display: block;
+}
+
+.btn-chat-top {
+    background: transparent;
+    border: none;
+    color: var(--creme-fundo);
+    opacity: 0.7;
+    font-size: 0.95rem;
+    padding: 6px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn-chat-top:hover {
+    opacity: 1;
+}
+
+.chatbot-mensagens {
+    height: 270px;
+    overflow-y: auto;
+    padding: 16px;
+    background: var(--creme-fundo);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.chat-msg {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+
+.bot-msg {
+    background: var(--creme-suave);
+    color: var(--marrom-cafe);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    border: 1px solid var(--borda-suave);
+}
+
+.user-msg {
+    background: var(--marrom-cafe);
+    color: var(--creme-fundo);
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+.chatbot-opcoes {
+    padding: 10px 14px;
+    background: var(--branco-puro);
+    border-top: 1px solid var(--borda-suave);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.chatbot-opcoes .btn {
+    font-size: 0.75rem;
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--marrom-cafe);
+    color: var(--marrom-cafe);
+    background: transparent;
+    transition: all 0.2s;
+}
+
+.chatbot-opcoes .btn:hover {
+    background-color: var(--vermelho-huge);
+    border-color: var(--vermelho-huge);
+    color: var(--creme-fundo);
+}
+
+.chatbot-form {
+    display: flex;
+    padding: 10px 14px;
+    background: var(--branco-puro);
+    border-top: 1px solid var(--borda-suave);
+    align-items: center;
+    gap: 8px;
+}
+
+.chatbot-form input {
+    flex: 1;
+    border: 1px solid var(--borda-suave);
+    background: var(--creme-fundo);
+    border-radius: 20px;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    color: var(--marrom-cafe);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.chatbot-form input:focus {
+    border-color: var(--vermelho-huge);
+}
+
+.chatbot-form button {
+    background: var(--vermelho-huge);
+    color: var(--creme-fundo);
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    flex-shrink: 0;
+}
+
+.chatbot-form button:hover {
+    background: var(--vermelho-hover);
+}
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
+@media (max-width: 991px) {
+    .bento-title {
+        font-size: 2.5rem;
+    }
+
+    .marquee-track {
+        font-size: 2.1rem;
+    }
+
+    .sobre-bento-card {
+        padding: 32px 24px;
+    }
+
+    .mockup-frame-grande {
+        min-height: 320px;
+    }
+}
+
+@media (max-width: 576px) {
+    .bento-main-card {
+        padding: 28px 22px;
+    }
+
+    .bento-metrics {
+        gap: 18px;
+    }
+
+    .ritual-img-wrap {
+        height: 140px;
+    }
+
+    footer {
+        flex-direction: column;
+        padding: 44px 20px;
+    }
+}
